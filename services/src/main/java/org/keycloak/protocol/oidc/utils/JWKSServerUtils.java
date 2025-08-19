@@ -20,6 +20,7 @@ import org.keycloak.crypto.KeyType;
 import org.keycloak.jose.jwk.JSONWebKeySet;
 import org.keycloak.jose.jwk.JWK;
 import org.keycloak.jose.jwk.JWKBuilder;
+import org.keycloak.jose.jwk.MLDSAJWKBuilder;
 import org.keycloak.models.KeycloakSession;
 import org.keycloak.models.RealmModel;
 
@@ -48,6 +49,10 @@ import java.util.Optional;
                         return b.ec(k.getPublicKey(), certificates, k.getUse());
                     } else if (k.getType().equals(KeyType.OKP)) {
                         return b.okp(k.getPublicKey(), k.getUse());
+                    } else if (k.getType().equals(KeyType.PQC)) {
+                        System.out.println("[JWKSServerUtils] Type PQC");
+                        MLDSAJWKBuilder builder = new MLDSAJWKBuilder();
+                        return builder.mldsa(k.getPublicKey(), k.getKid(), k.getAlgorithmOrDefault(), k.getUse());
                     }
                     return null;
                 })
